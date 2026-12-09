@@ -169,6 +169,7 @@ verifyButton.onclick = async function () {
   try {
     await confirmationResult.confirm(otp);
     message.textContent = "Login Successful";
+   window.location.href = "home.html";
     verifyButton.disabled = true;
   } catch (error) {
     message.textContent = "Invalid OTP or expired session";
