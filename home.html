@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>MDS Call - Home</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2ff;
+}
+
+.header {
+  background: #3949ab;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.card {
+  background: white;
+  margin: 20px;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px #0002;
+}
+
+input, button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+input {
+  border: 1px solid #aaa;
+}
+
+button {
+  border: none;
+  color: white;
+}
+
+.call {
+  background: #16874b;
+}
+
+.logout {
+  background: #d32f2f;
+}
+
+.footer {
+  text-align: center;
+  color: #777;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">MDS Call</div>
+
+<div class="card">
+
+<h2>Welcome</h2>
+<p>Private Calling App</p>
+
+<input type="tel"
+id="callNumber"
+placeholder="Enter mobile number"
+maxlength="10"
+inputmode="numeric">
+
+<button class="call" onclick="startCall()">
+📞 Voice Call
+</button>
+
+<p id="status">Ready</p>
+
+</div>
+
+<div class="card">
+<h3>Recent Calls</h3>
+<p>No recent calls</p>
+</div>
+
+<div class="footer">
+MDS Call
+</div>
+
+<script>
+function startCall() {
+  const number =
+  document.getElementById("callNumber").value;
+
+  if (!/^[6-9][0-9]{9}$/.test(number)) {
+    document.getElementById("status").textContent =
+    "Enter valid mobile number";
+    return;
+  }
+
+  document.getElementById("status").textContent =
+  "Voice calling is not connected yet";
+}
+</script>
+
+</body>
+</html>
