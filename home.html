@@ -113,6 +113,50 @@ function startCall() {
   "Voice calling is not connected yet";
 }
 </script>
+<script type="module">
 
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+const firebaseConfig = {
+  // index.html Firebase Config இங்கே சேர்க்கவும்
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+document.body.style.visibility = "hidden";
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    window.location.replace("index.html");
+  } else {
+    document.body.style.visibility = "visible";
+    document.querySelector("h2").textContent =
+    "Welcome " + (user.phoneNumber || "");
+  }
+});
+
+const logoutButton = document.createElement("button");
+
+logoutButton.textContent = "Logout";
+logoutButton.className = "logout";
+
+document.querySelector(".footer")
+.appendChild(logoutButton);
+
+logoutButton.onclick = async function () {
+  await signOut(auth);
+  window.location.replace("index.html");
+};
+
+</script>
 </body>
 </html>
