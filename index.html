@@ -1,39 +1,93 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MDS Call</title>
+  <title>MDS Call - Login</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      text-align: center;
-      padding: 40px 16px;
+      background: #eef2ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
     }
-    .app {
+    .login {
       background: white;
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 360px;
-      margin: auto;
+      padding: 25px;
+      border-radius: 15px;
+      width: 85%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: 0 4px 15px #0002;
     }
-    button {
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 14px;
-      border-radius: 8px;
+    h1 { color: #303f9f; }
+    input, button {
       width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      font-size: 16px;
     }
+    input { border: 1px solid #aaa; }
+    button {
+      border: none;
+      background: #3949ab;
+      color: white;
+    }
+    button:disabled { opacity: 0.5; }
+    #otpSection { display: none; }
+    #message { color: #555; }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="login">
     <h1>MDS Call</h1>
     <p>Private Calling App</p>
-    <p>Login and calling features coming soon.</p>
-    <button disabled>Login</button>
+
+    <input id="phone" type="tel"
+      placeholder="Enter 10-digit mobile number"
+      maxlength="10" inputmode="numeric">
+
+    <button onclick="showOTP()">
+      Send OTP
+    </button>
+
+    <div id="otpSection">
+      <input id="otp" type="text"
+        placeholder="Enter OTP"
+        inputmode="numeric"
+        autocomplete="one-time-code">
+
+      <button disabled>Verify OTP</button>
+    </div>
+
+    <p id="message"></p>
   </div>
+
+  <script>
+    function showOTP() {
+      const phone =
+        document.getElementById("phone").value.trim();
+      const message =
+        document.getElementById("message");
+
+      if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        message.textContent =
+          "Enter a valid 10-digit mobile number.";
+        return;
+      }
+
+      document.getElementById("otpSection")
+        .style.display = "block";
+
+      message.textContent =
+        "Demo only: OTP sending is not connected yet.";
+    }
+  </script>
 </body>
 </html>
