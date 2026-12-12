@@ -106,8 +106,14 @@ function startCall() {
     return;
   }
 
-  status.textContent =
-    "Voice calling is not connected yet";
+
+status.textContent = "Connecting voice call...";
+window.dispatchEvent(
+  new CustomEvent("mds-start-call", {
+    detail: { number: number }
+  })
+);
+
 }
 </script>
 
